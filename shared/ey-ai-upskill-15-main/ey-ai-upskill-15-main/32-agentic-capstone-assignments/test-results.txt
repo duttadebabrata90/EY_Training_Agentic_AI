@@ -1,0 +1,90 @@
+Agentic Cyber Security Assistant v2.1
+Test Results
+Date: 2026-12-08
+
+Execution status
+----------------
+The ten end-to-end queries were not executed. The notebook execution tool
+did not complete the setup cells, so no live agent results are available.
+This report does not present simulated answers as test results.
+
+The planner's keyword rules were checked against the ten test prompts:
+
+1. How do I disable SMBv1 according to the CIS benchmark?
+   Planner route from current code: RAG only
+   Expected route: RAG only
+   Routing check: PASS
+   End-to-end result: NOT RUN
+
+2. What does CIS recommend for Windows password policies?
+   Planner route from current code: RAG only
+   Expected route: RAG only
+   Routing check: PASS
+   End-to-end result: NOT RUN
+
+3. Show the latest vulnerabilities affecting Windows SMB.
+   Planner route from current code: CVE only
+   Expected route: CVE only
+   Routing check: PASS
+   End-to-end result: NOT RUN
+
+4. List the latest critical CVEs for OpenSSL.
+   Planner route from current code: CVE only
+   Expected route: CVE only
+   Routing check: PASS
+   End-to-end result: NOT RUN
+
+5. How can I secure Windows SMB against recent attacks?
+   Planner route from current code: RAG only
+   Expected route: RAG + CVE
+   Routing check: FAIL
+   Reason: "recent attacks" does not match the planner's CVE keywords.
+   End-to-end result: NOT RUN
+
+6. Recommend CIS controls for Apache HTTP Server and include recent CVEs.
+   Planner route from current code: RAG + CVE
+   Expected route: RAG + CVE
+   Routing check: PASS
+   End-to-end result: NOT RUN
+
+7. How should I harden OpenSSH based on CIS recommendations and current vulnerabilities?
+   Planner route from current code: RAG + CVE
+   Expected route: RAG + CVE
+   Routing check: PASS
+   End-to-end result: NOT RUN
+
+8. Explain how to secure Remote Desktop Protocol (RDP) and identify any known vulnerabilities.
+   Planner route from current code: RAG + CVE
+   Expected route: RAG + CVE
+   Routing check: PASS
+   End-to-end result: NOT RUN
+
+9. What CIS recommendations exist for Windows Firewall, and are there any recent Windows Firewall-related CVEs?
+   Planner route from current code: RAG + CVE
+   Expected route: RAG + CVE
+   Routing check: PASS
+   End-to-end result: NOT RUN
+
+10. Prepare a security assessment for Microsoft Exchange Server including CIS guidance and the latest vulnerabilities.
+    Planner route from current code: RAG + CVE
+    Expected route: RAG + CVE
+    Routing check: PASS
+    End-to-end result: NOT RUN
+
+Known blockers in the current MCP server source
+-----------------------------------------------
+- The CIS workflow tool can fail when its response has no non-empty
+  output.text. A previous run returned structured result None, which violates
+  the tool's declared string output schema.
+- The CVE, CISA KEV, MITRE ATT&CK, and EPSS functions currently use URLs that
+  are not their respective API/feed endpoints. Tests depending on those tools
+  cannot provide valid live intelligence until the endpoints are corrected.
+
+Next steps
+----------
+1. Fix the planner so "recent attacks" also sets use_cve=true.
+2. Ensure the CIS tool either returns a non-empty string or raises a clear
+   tool error when the workflow response is missing.
+3. Correct the threat-intelligence API/feed URLs.
+4. Start the MCP and workflow services, execute all ten prompts, and replace
+   each NOT RUN status with the actual response and observed route.

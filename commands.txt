@@ -1,0 +1,2 @@
+1. start jupyter notebook -> jupyter lab 
+2. Start workflow -> uv run langflow run --env-file .env
