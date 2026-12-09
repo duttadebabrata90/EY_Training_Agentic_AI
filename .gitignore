@@ -1,5 +1,0 @@
-shared/key-vault/
-.env
-.env.*
-*.pem
-*.key
